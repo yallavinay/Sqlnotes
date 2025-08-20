@@ -1,0 +1,327 @@
+My Sql :
+
+What is database :
+Collection od data which is used to store large amount of data 
+Ex: Data of students of any organization 
+
+What is DBMS ? :
+-> Database Managment System 
+--> It is a software application used to interact with database
+--> DBMS will act as a Brige , Because It will connect two things USER and DATABASE
+--> ---USER --- DBMS --- DATABASE 1
+
+What are the types of DataBases :
+- Relational
+- Non-Relational
+- Hierarchial
+- Object-oriented
+- Cloud Databases
+
+
+Relational Database :
+-> Data is Stored in the form of tables 
+Ex: MySql, OracleSQL , PostgreSQL , SQL Server 
+
+Non-Relational:
+-> Data is stored in the form of key-value pairs 
+-> Mongo-DB , Firebase 
+
+Hierarchial:
+-> Data is Stored like Stored in TREE-LIKE Structure 
+-> IBM - Information Managment System
+
+Object-oriented :
+-> Data is Stored in the form of Object . It is used in Object oriented programming 
+-> Ex: ObjectDB
+
+Cloud Database:
+-> Data is stored in the cloud 
+-> Ex: Google Cloud , Amazon RDS , Azure cloud , .....
+
+
+INTRODUCTION OF SQL :
+-> Structured Query Language 
+-> SQL is started in 1970 by IBM with the differnet nae called SEQUEL 
+-> In SQL Data is stored in the form of tables 
+-> In tables we have Rows and columns 
+-> Rows are called as records 
+-> Columns are called as fields 
+-> We can store huge amount of data 
+
+
+
+Data types in sql : 
+-> Numeric datatypes 
+-> String datatypes
+-> Date and time Datatypes 
+-> MISC datatypes
+
+Numeric datatypes:
+-> Integer types
+---->TINYINT - 1byte - Range : SIGNED: -128 to +127 or (-2^7 to 2^7 - 1) Unsigned : (0 to 2^8 -1 (255))
+	 SMALLINT - 2 bytes - Range : SIGNED:  (-2^15 to 2^15 - 1) Unsigned : (0 to 2^16 -1)
+	 MEDIUMINT - 3 bytes - Range : SIGNED:  (-2^23 to 2^23 - 1) Unsigned : (0 to 2^24 -1) 
+     INT - 4 bytes   - Range : SIGNED:  (-2^31 to 2^31 - 1) Unsigned : (0 to 2^32 -1)
+	 BIGINT - 8 bytes - Range : SIGNED:  (-2^63 to 2^63 - 1) Unsigned : (0 to 2^64 -1)
+-> Float types 
+----> FLOAT : 4 bytes - It can take the value upto to  7 decimals 
+	  DOUBLE : 8 bytes - It can take the values upto 15 or 16 decimals 
+	  DECIMAL(m,d) : Varies based on Number that we have given 
+				     m - Maximum Total number of digits in the number  (Both Left and Right of Decimals )
+					 d - Maximum No of digits after the decimal point 
+	  EX : DECIMAL(5,2) : maxium 5 digits 2 indicates maximum digits after point 
+String Datatypes :
+-----> CHAR  - Fixed Length 
+	   VARCHAR - Variable length based on CHARACTERS 
+	   TEXT - Variable length  - upto 4GB memory allocation 
+	   
+Date and time Datatypes :
+-----> DATE --	'YYYY-MM-DD' -- (1000-01-01 to 9999-12-31) - 3 bytes
+	   TIME --	'HH:MM:SS'  - 3 bytes 
+	   DATETIME -- 'YYYY-MM-DD HH:MM:SS' - 8 bytes 
+	   TIMESTAMP -- 'YYYY-MM-DD HH:MM:SS' - 4 bytes (it will modifies automatically based on System date )
+	   YEAR -- YYYY -- (1901 to 2155) - 1 byte 
+	   
+MISC Datatypes :
+-----> ENUM : String objected values of Single value from predefined values 
+	   ENUM ('male' , 'female')  
+	   SET -- String object of multiple values from predefined values 
+	   SET - SET('A' , 'B' , 'v', 'F')
+	   
+SQL Commands :
+DDL - Data Definiton Language
+DML - Data Manipulation language 
+DQL - Data Query language
+DCl - Data Control Language 
+TCL - Transcation control Language
+
+Data Definiton Language :
+-> We can define the complete structure of the table 
+-> creation , modifications ,  Drop the  table structre not the values in table 
+Ex : Student TABLE 
+				Roll no  , Name , College , branch , DOB
+	CREATE , ALTER , DROP , TRUNCATE 
+	
+DML - Data Manipulation language :
+-> We can manipulate the DATA into the table 
+	insert modify delete 
+	INSERT , UPDATE , DELETE 
+	
+	
+DQL - Data Query language:
+-> We can Retrieve the data from tables 
+-> Command : SELECT 
+
+
+DCl - Data Control Language :
+-> We can control the data Access from Databases 
+-> Ex : GRANT , REVOKE 
+
+TCL - Transcation control Language: 
+-> We can control all the transcations in database 
+-> Ex : COMMIT , ROLLBACK  , SAVEPOINT
+
+Creation of tables :
+Syntax : CREATE TABLE table_name (
+			col1 col1-datatypes,
+			col2 col2-datatypes,
+			col3 col3-datatypes,
+			col4 col4-datatypes,
+			
+		    coln coln_datatype,	
+			);
+EX : STUDENT TABLE 
+			CREATE TABLE students(
+			     Roll_no VARCHAR(20),
+				 Name VARCHAR(50),
+				 Branch VARCHAR(10),
+				 College VARCHAR(50),
+				 DOB DATE ,
+				 Fee INT
+				 
+			);
+--> TO see completet data :
+			--> SELECT * from students;
+
+Insertion of data into tables :
+				//all colums insertion
+				INSERT INTO table_name VALUES(col1,col2,col3,col4.....);  
+
+				//Few colums Insertion:
+				INSERT INTO table_name(col1,col2) VALUES(col1_value,col2_value);
+				
+				
+
+-> DROP : It is used to remove the table the complete table   . But also removes the structure of the table
+----> Syntax : DROP TABLE table_name;
+------------> Ex : DROP TABLE students;
+
+
+
+-> TRUNCATE : It is also used to REMOVE the data from the table . But here structre Remains Constant
+---> Syntax : TRUNCATE TABLE table_name;
+------------> EX : TRUNCATE TABLE students
+
+->CONSTRAINTS : Set of rules which are applicable for tble columns & we can use these constraints at the time of table creations
+--> Types of constraints:
+	-------> 1. NOT NULL : It will not allows NULL values . Definetly we need to insert the values for the respective columns
+		------> Ex : CREATE TABLE students(
+			     Roll_no VARCHAR(20) UNIQUE,
+				 Name VARCHAR(50) NOTNULL,
+				 Branch VARCHAR(10),
+				 College VARCHAR(50),
+				 DOB DATE ,
+				 Fee INT
+				 
+			);
+			
+	     2. UNIQUE : It will not allow the duplicate values into the table. If we try to insertDuplicatge values , then it will show an error message
+		 3.PRIMARY KEY : NOT NULL + UNIQUE = PRIMARY KEY
+						 It will not allows Duplicate values 
+						 It will not allows null values
+		 4. CHECK : We can use this for checking a condition while the data is inseritng 
+					It will not allows the values which doesn't satisifes the given condition on CHECK Constraint
+		   ------> EX : AGE INT CHECK
+						AGE INT CHECK(AGE>=18)
+						
+		 5. DEFAULT : IT assigns the default value , if the data is NOT INSERTING 
+				   EX : Salary INT DEFAULT 20000
+				  
+		 6. FOREIGN KEY : It is used to build the relationship between TWO TABLES with a cloumn 
+		           EX : 
+								students table 					Departement table 
+								
+								  ROLL No							DEPT_ID - PRIMARY KEY
+								  Name								DEPT NAME
+								  DEPT_ID							LOCATION
+								  College
+								  DOB
+								  
+					Syntax : FOREIGN KEY (column_name) REFERENCES other_table(column_name)
+							 FOREIGN KEY (DEPT_ID) REFERENCES Departement_table (DEPT_ID)
+ALTER :  To modify the structure of a TABLE like Adding , Dropping , Modifying , Rename 
+					  
+					  Adding NEW COLUMN : (ALTER + ADD)
+					  ---------------------------------
+					   --> Syntax: ALTER TABLE table_name ADD COLUMN col1 datatypes
+							EXAMPLE  : ALTER TABLE students ADD COLUMN email VARCHAR(50);
+									   ALTER TABLE students ADD COLUMN Gender VARCHAR(50), ADD COLUMN DOB DATE;
+					
+					  DROPPING COLUMNS : (ALTER + DROP)
+					  ---------------------------------
+					  ---> Syntax : ALTER TABLE table_name DROP COLUMN col_name ;
+							EXAMPLE : ALTER TABLE students DROP COLUMN email;
+									  ALTER TABLE students DROP COLUMN DOB ,DROP COLUMN Gender;
+							
+					  MODIFYING COLUMS : (ALTER + MODIFY):
+					  -----------------------------------
+					  ---> We can modify the datatype of the column 
+					  -----> Syntax : ALTER TABLE table_name MODIFY col_name new_datatype
+					  --------------> Example: ALTER TABLE students MODIFY Name VARCHAR(100);
+					  
+					  RENAMING COLUMNS : (ALTER + RENAME) :
+					  --> WE can rename the colums
+					  -----> Syntax : ALTER TABLE table_name RENAME  COLUMN old_col TO new_col
+					  -------------> EX : ALTER TABLE students RENAME COLUMN Roll_no TO roll no;
+										  ALTER TABLE students CHANGE COLUMN R_no Roll_no TINYINT;
+										  
+									
+					  RENAMING TABLES : 
+					  -----------------
+					  --> Syntax : RENAME TABLE old_table TO new_table
+					  ----------->  
+					  -----------> ALTER TABLE students RENAME TO student;
+					  
+					  ADDING CONSTRAINTS :
+					  --------------------
+					  --> Syntax : ALTER TABLE table_name ADD CONSTRAINT constraint _name constraint_type (column_name);
+					  ----------> EX : ALTER TABLE students ADD CONSTRAINT UNIQUE_Roll_no UNIQUE (Roll_no);
+					  
+					  
+					  DROPPING CONSTRAINTS : 
+					  --> SYntax ; ALTER TABLE table_name DROP CONSTRAINT constrant_Name;
+						  ---------> Ex : ALTER TABLE student DROP CONSTRAINT UNIQUE_Roll_no;
+										ALTER TABLE students PRIMARY KEY (roll_no);
+										ALTER TABLE students DROP PRIMARY KEY;
+										
+
+
+
+WHERE CLAUSE  : It is used to filter the data based on condition 
+---> Syntax : SELECT * FROM table_name WHERE condition;
+-----> EX : SELECT * FROM students WHERE Gender = 'FEMALE';
+-----------> EX : SELECT * FROM students WHERE Gender = 'FEMALE' AND Branch = 'ECE';  // or, not  also used 
+---> We can use WHERE CLAUSE  along with operators
+
+OPERATORS : The Symbols or Special Characters that are used to perform some operations. 
+---> TYPES : ARTHIMETIC OPERATORS 
+			 ----------------------
+				--> These are used to perform Mathematical operations 
+				---> +  -  *  /   %
+			 RELATIONAL OPERATORS
+			 ----------------------
+				--> It is used to compare the values 
+				-----> >= , <= , == , != , > ,< , = 
+			 LOGICAL OPERATORS :
+				---> It is used to combine the two or more than two conditions .
+				------> AND  , OR , NOT 
+				------> AND : If both cnditions are true then the result is TRUE 
+				------> OR  : IF any one of the condition is true then the result is true
+				------> NOT : Complementary of given condition  
+			 ASSIGNMENT OPERATORS:
+				---> It is used to assign a values 
+				------> '='
+			 SPECIAL OPERATORS : 
+				--> IN , BETWEEN , LIKE , IS NULL 
+				
+				----> IN Operator : SELECT * FROM students WHERE Branch IN ('CSE','ECE','DS',IT','EEE'); 
+				
+				----> BETWEEN Operator : Between operator includes BOTH lower and upper limits 
+							--> SELECT * FROM students WHERE BETWEEN 150000 AND 200000;
+				
+				
+				----> LIKE Operator: 
+						-----> WILD CARD Operators : %, _
+						       % --> Used for one or more characters 
+							   _ --> used for only ONE character 
+							   
+						------> EX : SELECT * FROM  students 
+							          WHERE name LIKE 'A%'; // starts with A
+						------>	EX : SELECT * FROM  students 
+							          WHERE name LIKE '%A'; // end with A
+						------>	EX : SELECT * FROM  students 
+							          WHERE name LIKE P%A'; // Between p and a
+						------>	EX : SELECT * FROM  students 
+							          WHERE name LIKE '_A';	 // second letter a from first								  
+						------>	EX : SELECT * FROM  students 
+							          WHERE name LIKE 'A_';   // last to second A
+						------>	EX : SELECT * FROM  students 
+							          WHERE name LIKE '%john%';	john in between name or  should contain john anywhere
+									  
+									  
+				----> IS NULL / IS NOT NULL Operator : 
+						---> SELECT * FROM students WHERE Mobile_Number IS NULL ;						
+					    ---> SELECT * FROM students WHERE Mobile_Number IS NOT NULL ;
+					
+					
+UPDATE : It is used to modify the data in the table 
+When we doing DMl opearions  in mysql workbench : SET SQL_SAFE_UPDATES = 0;
+		--> Syntax : UPDATE table_name
+					 SET col_name = VALUE;
+					 WHERE condition
+				
+		--> EX : UPDATE students 
+				 SET fee = 150000;
+				 WHERE Branch = 'MEC';
+
+		--> EX : UPDATE students 
+				 SET tutionfee = 150000, busfee = 20000;
+				 WHERE Branch = 'MEC';
+
+
+DELETE : IT is used to delete the data in the table  bassed on condition
+		--> Syntax : DELETE FROM table_name 
+					 WHERE condition;
+
+		--> EX : DELETE FROM students
+				 WHERE  Branch = 'ECE';
